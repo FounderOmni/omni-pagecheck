@@ -1,0 +1,355 @@
+/* Local image-share surface; independent of report scroll and saved preferences. */
+.share-open main,
+.share-open > .sidebar {
+  display: none !important;
+}
+.share-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--bg, #fff);
+  font:
+    14px/21px -apple-system,
+    system-ui,
+    'Segoe UI',
+    sans-serif;
+}
+.share-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.share-dialog::backdrop {
+  background: transparent;
+}
+.share-topbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: none;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.share-topbar h1 {
+  margin: 0;
+  font-size: 15.75px;
+  line-height: 24.5px;
+  font-weight: 600;
+}
+.share-back {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: 28px;
+  min-height: 30px;
+  padding: 2px;
+  font-size: 21px;
+}
+.share-report-name {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12.25px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.share-preview-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+  background: var(--soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.share-preview {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  flex: none;
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 16px #0000000d;
+  background: white;
+}
+.share-state {
+  margin: auto;
+  color: var(--muted);
+  padding: 25px 8px;
+  text-align: center;
+}
+.share-controls {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  flex: none;
+}
+.share-hide-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.share-hide-row span {
+  min-width: 0;
+}
+.share-hide-row b {
+  display: block;
+  font-size: 12.25px;
+  line-height: 18px;
+  font-weight: 500;
+}
+.share-hide-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 14px;
+  margin-top: 3px;
+}
+.share-hide-row input {
+  width: 30px;
+  min-width: 30px;
+  height: 18px;
+  accent-color: var(--green);
+}
+.share-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.share-buttons button {
+  font-size: 12.25px;
+  min-height: 32px;
+  padding: 5px;
+}
+.share-file {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 15px;
+  margin-top: 7px;
+  text-align: center;
+}
+.share-result {
+  font-size: 11px;
+  line-height: 16px;
+  margin: 4px 0;
+  text-align: center;
+}
+.share-result:empty {
+  display: none;
+}
+.share-powered-link {
+  display: block;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 16px;
+  margin-top: 5px;
+}
+.share-render-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 400px;
+  z-index: -1;
+  pointer-events: none;
+}
+.share-sheet {
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --line: #e5e7eb;
+  --card: #fff;
+  --soft: #edf5f0;
+  --green: #17664c;
+  background: #fff;
+  color: #1f2937;
+  font:
+    14px/21px -apple-system,
+    system-ui,
+    'Segoe UI',
+    sans-serif;
+  padding: 0;
+  box-sizing: border-box;
+  color-scheme: light;
+  overflow: hidden;
+}
+.share-sheet *,
+.share-sheet *::before,
+.share-sheet *::after {
+  animation: none !important;
+  transition: none !important;
+  box-sizing: border-box;
+}
+.share-sheet-header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #edf5f0;
+  border-bottom: 1px solid #d8e5dd;
+}
+.share-sheet-header img {
+  width: 36px;
+  height: 36px;
+}
+.share-sheet-header div {
+  min-width: 0;
+}
+.share-sheet-header strong {
+  display: block;
+  font-size: 16px;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+.share-sheet-header span {
+  display: block;
+  font-size: 11px;
+  line-height: 17px;
+  color: #4b5563;
+}
+.share-export-report {
+  padding: 14px;
+}
+.share-export-content {
+  min-width: 0;
+}
+.share-sheet .card {
+  box-shadow: none;
+}
+.share-sheet .table-wrap {
+  overflow: hidden;
+}
+.share-sheet pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: none;
+}
+.share-sheet .share-image-omitted {
+  display: block;
+  padding: 8px;
+  color: #4b5563;
+  background: #f5f6f7;
+  font-size: 11px;
+}
+.share-sheet .link-locate {
+  color: #1f2937;
+}
+.share-sheet-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 16px;
+  border-top: 1px solid #d8e5dd;
+  background: #edf5f0;
+  color: #17664c;
+}
+.share-sheet-footer strong {
+  font-size: 13px;
+}
+.share-sheet-footer span {
+  font-size: 11px;
+  line-height: 17px;
+  color: #4b5563;
+}
+.share-truncated {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 10px 14px;
+  margin: 0;
+  background: #fff7df;
+  color: #684300;
+}
+.toolbar .icon svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.layout-mode-icon .layout-pane {
+  fill: currentColor;
+  stroke: none;
+}
+#refresh:disabled svg {
+  animation: share-refresh-turn 0.9s linear infinite;
+}
+@keyframes share-refresh-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #refresh:disabled svg {
+    animation: none;
+  }
+}
+
+.share-hide-row input {
+  appearance: none;
+  position: relative;
+  width: 32px;
+  min-width: 32px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #c3cdc8;
+  cursor: pointer;
+}
+.share-hide-row input::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  top: 2px;
+  left: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform 0.16s ease;
+}
+.share-hide-row input:checked {
+  background: var(--green);
+}
+.share-hide-row input:checked::before {
+  transform: translateX(12px);
+}
+.share-hide-row input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.share-hide-row input:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+.share-sheet .share-static-value {
+  display: block;
+  font-size: 12.25px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-hide-row input::before {
+    transition: none;
+  }
+}
+
+.share-sheet .share-disclosure-summary {
+  display: block;
+  list-style: none;
+  cursor: default;
+}
+.share-sheet .share-disclosure-summary::marker {
+  content: '';
+}

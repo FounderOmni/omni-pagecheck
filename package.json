@@ -1,0 +1,22 @@
+{
+  "name": "omni-pagecheck",
+  "version": "0.18.4",
+  "private": true,
+  "description": "Free SEO and GEO page audit Chrome extension by FounderOmni",
+  "homepage": "https://founderomni.com/extensions/omni-pagecheck/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FounderOmni/omni-pagecheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FounderOmni/omni-pagecheck/issues"
+  },
+  "license": "MIT",
+  "author": "FounderOmni (https://founderomni.com)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  }
+}

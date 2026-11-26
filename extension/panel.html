@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Omni PageCheck — SEO & GEO Audit</title>
+    <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="inspector.css" />
+    <link rel="stylesheet" href="share.css" />
+    <link rel="stylesheet" href="panel-polish.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a
+        class="brand"
+        id="brand"
+        href="https://founderomni.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><img src="icons/icon-128.png" alt="" /><span
+          >Omni <b>PageCheck</b><small>by FounderOmni ↗</small></span
+        ></a
+      >
+      <div class="audited">
+        <span class="eyebrow">AUDITING</span><strong id="domain">Choose a page</strong
+        ><span class="local-tag">Local · on demand</span>
+      </div>
+      <nav id="nav" aria-label="Audit categories"></nav>
+      <div class="sidebar-footer">
+        <span>Free SEO & GEO tools</span><small>Local · no account required</small>
+      </div>
+    </aside>
+    <main>
+      <header class="toolbar">
+        <div>
+          <strong id="compact-domain" class="compact-domain">Choose a page</strong>
+          <span class="eyebrow">YOUR PAGE, EXPLAINED</span
+          ><span id="timestamp">Click the toolbar icon on a website</span>
+        </div>
+        <div class="toolbar-actions">
+          <button
+            id="share"
+            disabled
+            class="icon"
+            title="Share report image"
+            aria-label="Share report image"
+          ></button>
+          <button
+            id="refresh"
+            class="icon"
+            title="Refresh audit"
+            aria-label="Refresh audit"
+          ></button>
+          <div class="export-control" id="export-control">
+            <button
+              id="export"
+              disabled
+              class="export-button"
+              aria-label="Export report"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="export-menu"
+            >
+              <span>Export</span>
+            </button>
+            <div
+              id="export-menu"
+              class="export-menu"
+              role="menu"
+              aria-label="Export formats"
+              hidden
+            >
+              <p class="menu-heading">SAVE TO YOUR DEVICE</p>
+              <button role="menuitem" data-export="md" tabindex="-1">
+                <span class="file-type">MD</span
+                ><span><b>Issue report</b><small>Evidence and suggested fixes</small></span>
+              </button>
+              <button role="menuitem" data-export="json" tabindex="-1">
+                <span class="file-type">JSON</span
+                ><span><b>Full audit data</b><small>Collected data and analysis</small></span>
+              </button>
+              <button role="menuitem" data-export="csv" tabindex="-1">
+                <span class="file-type">CSV</span
+                ><span
+                  ><b>Current table</b><small id="csv-hint">Open a table report first</small></span
+                >
+              </button>
+            </div>
+          </div>
+          <button
+            id="wide"
+            class="icon"
+            title="Switch to overlay"
+            aria-label="Switch to overlay"
+          ></button
+          ><button
+            id="sidepanel"
+            class="icon"
+            title="Open Chrome side panel"
+            aria-label="Open Chrome side panel"
+          ></button
+          ><button id="theme" class="icon" title="Switch theme" aria-label="Switch theme"></button
+          ><button id="close" class="icon" title="Close audit" aria-label="Close audit"></button>
+        </div>
+      </header>
+      <section id="spotlight" class="spotlight" aria-label="Founder Spotlight">
+        <div class="spotlight-heading">
+          <div class="spotlight-label">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 1.5 9.8 6.2 14.5 8 9.8 9.8 8 14.5 6.2 9.8 1.5 8 6.2 6.2 8 1.5Z" /></svg
+            ><span>Founder</span><strong>Spotlight</strong>
+          </div>
+          <div class="spotlight-actions">
+            <button id="spotlight-join" class="text-button">Join Spotlight ↗</button
+            ><button
+              id="spotlight-toggle"
+              class="icon"
+              title="Hide Spotlight"
+              aria-label="Hide Spotlight"
+            ></button>
+          </div>
+        </div>
+        <div id="spotlight-card" class="spotlight-card">
+          <span>Meet the people building what’s next.</span>
+        </div>
+        <small class="spotlight-source">Free community promotion · FounderOmni</small>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section class="report">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow" id="section-kicker">ON-PAGE INTELLIGENCE</span>
+            <h1 id="section-title">Overview</h1>
+            <p id="section-subtitle">A clear picture of the page you’re looking at.</p>
+          </div>
+          <div class="report-context">
+            <span class="pill" id="scope-pill">Rendered page</span>
+            <label id="audit-context" class="audit-context" hidden
+              >Audit as
+              <select id="page-profile" aria-label="Page type">
+                <option value="auto">Auto detect</option>
+                <option value="homepage">Homepage</option>
+                <option value="article">Article</option>
+                <option value="product">Product</option>
+                <option value="docs">Documentation</option>
+                <option value="general">General page</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <p id="context-note" class="context-note"></p>
+        <div id="content" aria-live="polite">
+          <div class="empty">
+            Open a public website and click Omni PageCheck in Chrome’s toolbar to start an audit.
+          </div>
+        </div>
+      </section>
+      <footer class="report-footer">
+        <a data-welcome="pagecheck" href="https://founderomni.com/extensions/omni-pagecheck/welcome/?utm_source=omni_pagecheck&amp;utm_medium=omni_pagecheck&amp;utm_campaign=omni_pagecheck" target="_blank" rel="noopener noreferrer">Getting Started ↗</a>
+        <span id="scope">Page content stays on this device.</span
+        ><a
+          id="privacy"
+          href="https://founderomni.com/privacy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Privacy ↗</a
+        >
+      </footer>
+    </main>
+    <script src="locale-packs.js"></script>
+    <script src="i18n.js"></script>
+    <script src="core.js"></script>
+    <script src="referral.js"></script>
+    <script src="spotlight-rotation.js"></script>
+    <script src="spotlight-view.js"></script>
+    <script src="help-data.js"></script>
+    <script src="vendor/html2canvas.js"></script>
+    <script src="share.js"></script>
+    <script src="panel.js"></script>
+  <script src="onboarding.js"></script><script src="onboarding-link.js"></script>
+</body>
+</html>
