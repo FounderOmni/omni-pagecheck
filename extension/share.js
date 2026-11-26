@@ -56,7 +56,7 @@
   }
   function clean(snapshot) {
     for (const n of snapshot.querySelectorAll(
-      '.tools,.report-modes,.report-filters,.plan-actions,.issue-filter-options,.form-grid,.table-summary button,.locate-icon,.image-locate,.image-preview-area button,.help-button,textarea,script,iframe,video,audio',
+      '.search-badge-prompt,.tools,.report-modes,.report-filters,.plan-actions,.issue-filter-options,.form-grid,.table-summary button,.locate-icon,.image-locate,.image-preview-area button,.help-button,textarea,script,iframe,video,audio',
     ))
       n.remove();
     for (const select of snapshot.querySelectorAll('select')) {

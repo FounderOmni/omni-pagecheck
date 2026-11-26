@@ -149,7 +149,14 @@ let audit = null,
   analysis = null,
   remote = {},
   active = 'overview',
-  settings = { language: 'auto', theme: 'auto', spotlightHidden: false, defaultTab: 'overview', searchBadges: false },
+  settings = {
+    language: 'auto',
+    theme: 'auto',
+    spotlightHidden: false,
+    defaultTab: 'overview',
+    searchBadges: false,
+    searchBadgesPromptDismissed: false,
+  },
   currentCSV = [],
   panelSwitchStatus = null,
   imageFilter = '',
@@ -3102,39 +3109,63 @@ function whois() {
   select();
   return [categories, reg, dns];
 }
+// Chrome only grants optional site access from a click, so the permission request stays first.
+async function setSearchBadges(enabled, control) {
+  control.disabled = true;
+  try {
+    if (
+      enabled &&
+      !(await chrome.permissions.request({
+        origins: ['https://www.google.com/*'],
+      }))
+    )
+      throw Error('Access was not granted. Search badges remain off.');
+    await send({ type: 'search-config', enabled });
+    settings.searchBadges = enabled;
+    render();
+    notice(
+      enabled ? 'Search badges enabled for Google.com web results.' : 'Search badges removed.',
+    );
+  } catch (e) {
+    notice(e.message, true);
+  } finally {
+    control.disabled = false;
+  }
+}
+function searchBadgePrompt() {
+  if (settings.searchBadges || settings.searchBadgesPromptDismissed) return null;
+  const turnOn = button(
+    'Turn on search badges',
+    () => setSearchBadges(true, turnOn),
+    'primary',
+  );
+  const prompt = card(
+    'Google search badges · recommended',
+    el(
+      'p',
+      'See domain popularity rank, registration date and Domain Rating below Google.com web results. One click to turn on; Chrome asks once to allow www.google.com. You can turn it off in Settings.',
+    ),
+    turnOn,
+    button('Not now', () => {
+      settings.searchBadgesPromptDismissed = true;
+      void saveSettings({ searchBadgesPromptDismissed: true });
+      render();
+    }),
+  );
+  prompt.classList.add('search-badge-prompt');
+  return prompt;
+}
 function searchSettings() {
   const control = button(
     settings.searchBadges ? 'Turn off search badges' : 'Enable Google search badges',
-    async () => {
-      control.disabled = true;
-      try {
-        const enabled = !settings.searchBadges;
-        if (
-          enabled &&
-          !(await chrome.permissions.request({
-            origins: ['https://www.google.com/*'],
-          }))
-        )
-          throw Error('Access was not granted. Search badges remain off.');
-        await send({ type: 'search-config', enabled });
-        settings.searchBadges = enabled;
-        render();
-        notice(
-          enabled ? 'Search badges enabled for Google.com web results.' : 'Search badges removed.',
-        );
-      } catch (e) {
-        notice(e.message, true);
-      } finally {
-        control.disabled = false;
-      }
-    },
+    () => setSearchBadges(!settings.searchBadges, control),
     settings.searchBadges ? '' : 'primary',
   );
   return card(
-    'Google search badges · optional',
+    'Google search badges · recommended',
     el(
       'p',
-      'Show domain popularity rank and registration date below visible web results on Google.com. Off by default. Up to 40 result rows per page; other Google country domains are not supported yet.',
+      'Show domain popularity rank and registration date below visible web results on Google.com. Recommended; one click to turn on. Up to 40 result rows per page; other Google country domains are not supported yet.',
     ),
     el(
       'p',
@@ -3268,7 +3299,7 @@ function settingsView() {
   ];
 }
 const views = {
-  overview,
+  overview: () => [searchBadgePrompt(), ...overview()],
   traffic,
   adsense,
   issues,

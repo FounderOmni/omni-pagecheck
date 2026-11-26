@@ -5,7 +5,7 @@
   else root.PageCheckCore = api;
 })(globalThis, function () {
   'use strict';
-  const VERSION = '0.18.4';
+  const VERSION = '0.18.5';
   const stop = new Set(
     'a an the and or but if in on at to for from of with by is are was were be been being it its this that these those as not no you your we our they their he she i my me us can could would should will do does did have has had than then so also into about de la el los las un una y en que por con le les des et du au der die das und ein eine im von zu 的 了 是 在 和 与 及 也 有 为'.split(
       ' ',
